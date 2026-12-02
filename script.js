@@ -1,31 +1,38 @@
-/*Navbar Script*/
-fetch("Navbar.html")
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Navbar not found: " + response.status);
-        }
-    
-        return response.text();
-    })
-    .then(data => {
-        document.getElementById("navbar").innerHTML = data;
-    })
-    .catch(error => { 
-        console.error("Navbar loading error:", error);
+function loadPartial(containerId, url, label) {
+    const container = document.getElementById(containerId);
+    if (!container) {
+        return;
+    }
+
+    fetch(url)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`${url} request failed: ${response.status}`);
+            }
+
+            return response.text();
+        })
+        .then(html => {
+            container.innerHTML = html;
+        })
+        .catch(error => {
+            console.error(`${label} loading error:`, error);
+        });
+}
+
+function loadScript(src) {
+    return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => reject(new Error(`Unable to load ${src}`));
+        document.head.appendChild(script);
     });
-    
-/*Footer Script*/
-fetch("footer.html")
-    .then(response => {
-        if (!response.ok) {
-            throw new Error("Navbar not found: " + response.status);
-        }
-    
-        return response.text();
-    })
-    .then(data => {
-        document.getElementById("footer").innerHTML = data;
-    })
-    .catch(error => { 
-        console.error("Navbar loading error:", error);
+}
+
+loadPartial("navbar", "Navbar.html", "Navbar");
+loadPartial("footer", "footer.html", "Footer");
+loadScript("bg-animation.js")
+    .catch(error => {
+        console.error("Background animation loading error:", error);
     });

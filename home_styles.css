@@ -21,6 +21,20 @@ body{
     background-size: 30vh;
     padding-top: 10vh;
 }
+#vanta-bg{
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+#navbar{
+    position: relative;
+    z-index: 20;
+}
+main{
+    position: relative;
+    z-index: 1;
+}
 h1{
     font-family: cursive;
     font-size: 40px;
@@ -77,7 +91,7 @@ h3{
     justify-content: center;
     position: relative;
     background: rgba(255, 255, 255, 0.1); 
-    backdrop-filter: blur(10px); 
+    backdrop-filter: blur(10px);
     border-bottom: 2px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     position: sticky;
@@ -108,10 +122,11 @@ h3{
     width: 100%;
     top: 0;
     z-index: 1000;
-    background: rgba(255, 255, 255, 0.1); 
-    backdrop-filter: blur(10px); 
-    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background: rgba(15, 25, 20, 0.58);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
 }
 #logo{
   display: flex;
@@ -138,7 +153,6 @@ h3{
 }
 .nav_links > a{
     display: block;
-    backdrop-filter: 10px;        
     padding: 0.5vw 0;
     text-decoration: none;
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
@@ -224,7 +238,6 @@ h3{
 .team-section {
     width: 100%;
     min-height: 100vh;
-    background: #000;
     color: var(--w2);
     padding: 50px 5vw 80px;
     box-sizing: border-box;
@@ -324,7 +337,6 @@ h3{
 .events-section {
     width: 100%;
     min-height: 100vh;
-    background: #000;
     color: #f0eee6;
 
     padding:5vw;
