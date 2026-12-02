@@ -176,7 +176,6 @@ h3{
     color: var(--w2);
     padding: 10px;
     margin: 5px;
-    background: linear-gradient(to bottom, black, var(--b1));
 }
 #footermain{
     display: flex;
@@ -193,6 +192,18 @@ h3{
     font-size: x-large;
     font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
 }
+#footer-main > hr{
+    height: 2px;
+    background-color: #555;
+    border: none;
+}
+#footer-main:hover > hr{
+    height: 1.25px;
+    border: none;
+    background-color: #aaa;
+    transition-duration: 0.3s;
+}
+
 #footercontact {
     width: 50%;
     display: flex;
