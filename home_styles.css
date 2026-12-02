@@ -35,6 +35,43 @@ main{
     position: relative;
     z-index: 1;
 }
+#page-loader{
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    background: #050b0a;
+    color: var(--w1);
+    font-family: "IBM Plex Sans", sans-serif;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+#page-loader.is-hidden{
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+.page-loader__spinner{
+    width: 44px;
+    height: 44px;
+    border: 3px solid rgba(69, 136, 141, 0.28);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: page-loader-spin 0.8s linear infinite;
+}
+@keyframes page-loader-spin{
+    to{ transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce){
+    .page-loader__spinner{
+        animation: none;
+    }
+}
 h1{
     font-family: cursive;
     font-size: 40px;
@@ -128,6 +165,7 @@ h3{
     border-bottom: 1px solid rgba(255, 255, 255, 0.2);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
 }
+
 #logo{
   display: flex;
   flex: 0 0 auto;
@@ -137,6 +175,14 @@ h3{
   height: 6vw;
   margin: 0;
 }
+
+#logo :hover{
+    width: 6.25vw;
+    height: 6.25vw;
+    transition-duration: 0.3s;
+    animation: logoEntrance 0.6s ease-out 0.1s 1 normal forwards;
+}
+
 .logo-image{
   display: block;
   width: 100%;
@@ -154,18 +200,36 @@ h3{
 .nav_links > a{
     display: block;
     padding: 0.5vw 0;
+    position: relative;
+    padding-bottom: 4px;
     text-decoration: none;
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     font-size: clamp(0.9rem, 1.5vw, 1.4rem);
     white-space: nowrap;
     text-shadow: 0 0 15px #152018, 0 0 30px #FFEEBB;
     color: var(--primary);
-    transition: background 0.3s;
+    transition: background 0.2s;
 }
 .nav_links > a:hover{
     color: var(--secondary);
     text-shadow: 0 0 30px rgb(221, 83, 193), 0 0 40px rgb(218, 168, 206);
 }
+
+.nav_links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1.5px; /* thickness of the line */
+  background-color: var(--primary); /* color of the line */
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
 #heading{
     font-size: 4vw;
     color: var(--warmw);
@@ -573,6 +637,153 @@ h3{
     color: #f0eee6;
 }
 
+.archive-list{
+    max-width: 1200px;
+    margin: auto;
+}
+.archive-list + .archive-list{
+    margin-top: 35px;
+}
+.archive-card{
+    max-width: 1000px;
+    margin: 0 auto;
+    border: 1px solid #555;
+    overflow: hidden;
+    background: rgba(5, 11, 10, 0.62);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+.archive-card:hover{
+    border-color: #aaa;
+    transform: translateY(-4px);
+}
+.archive-carousel{
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid #444;
+}
+.archive-carousel__slides{
+    aspect-ratio: 16 / 9;
+}
+.archive-slide{
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    color: #f0eee6;
+    font: 13px "IBM Plex Mono", monospace;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
+}
+.archive-slide[hidden]{
+    display: none;
+}
+.archive-slide--one{
+    background: radial-gradient(ellipse at 50% 40%, rgba(69, 136, 141, 0.42), transparent 58%), #10201f;
+}
+.archive-slide--two{
+    background: radial-gradient(ellipse at 70% 35%, rgba(174, 226, 255, 0.3), transparent 52%), #17202a;
+}
+.archive-slide--three{
+    background: radial-gradient(ellipse at 30% 65%, rgba(190, 183, 167, 0.3), transparent 54%), #211d19;
+}
+.archive-carousel__arrow{
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.58);
+    color: #f0eee6;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+.archive-carousel__arrow:hover,
+.archive-carousel__arrow:focus-visible{
+    border-color: #f0eee6;
+    background: rgba(69, 136, 141, 0.85);
+}
+.archive-carousel__arrow--previous{
+    left: 18px;
+}
+.archive-carousel__arrow--next{
+    right: 18px;
+}
+.archive-carousel__dots{
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    display: flex;
+    gap: 9px;
+    transform: translateX(-50%);
+}
+.archive-carousel__dot{
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 1px solid #f0eee6;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+}
+.archive-carousel__dot.is-active{
+    background: #f0eee6;
+}
+.archive-carousel__dot:focus-visible{
+    outline: 2px solid #f0eee6;
+    outline-offset: 3px;
+}
+.archive-card__caption{
+    padding: 26px 34px 32px;
+}
+.archive-card__meta{
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: #aaa;
+    font: 12px "IBM Plex Mono", monospace;
+    letter-spacing: 0.12em;
+}
+.archive-card__caption h2{
+    margin: 14px 0 10px;
+    color: var(--w2);
+    font: 400 clamp(30px, 4vw, 46px)/1.05 "Fraunces", serif;
+}
+.archive-card__caption p{
+    max-width: 760px;
+    margin: 0;
+    color: #d0cec7;
+    font: 16px/1.65 "IBM Plex Sans", sans-serif;
+}
+
+#carousel-image{
+    object-fit: contain;
+}
+
+#archive-slide .archive-slide span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+#archive-slide span img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
 /*For mobile Optimisations*/
 @media (max-width: 900px) {
 
@@ -613,6 +824,11 @@ h3{
         height: 9vw;
     }
 
+    #logo :hover{
+        width: 9.25vw;
+        height: 9.25vw;
+        transition-duration: 0.2s;
+    }
     .nav_links {
         flex: 0 1 auto;
         justify-content: flex-end;
@@ -705,6 +921,32 @@ h3{
 
     .event-list {
         gap: 18px;
+    }
+
+    .archive-list + .archive-list{
+        margin-top: 18px;
+    }
+
+    .archive-card__caption{
+        padding: 22px 20px 24px;
+    }
+
+    .archive-card__meta{
+        flex-wrap: wrap;
+        font-size: 10px;
+    }
+
+    .archive-carousel__arrow{
+        width: 36px;
+        height: 36px;
+    }
+
+    .archive-carousel__arrow--previous{
+        left: 10px;
+    }
+
+    .archive-carousel__arrow--next{
+        right: 10px;
     }
 
     .event-card {

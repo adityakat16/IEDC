@@ -19,12 +19,94 @@
 >
     </header>
     <body>
+        <div id="page-loader" role="status" aria-live="polite">
+            <span class="page-loader__spinner" aria-hidden="true"></span>
+            <span>Loading...</span>
+        </div>
         <div id="navbar"></div>
         <main>
-            <section class="sections">   
+            <section class="events-section archive-section">
                 <div class="events-heading">
                     <span class="section-label">IEDC / ARCHIVE</span>
                     <h1 id="Events-header">Archive</h1>
+                </div>
+
+                <div class="archive-list">
+                    <article class="archive-card">
+                        <div class="archive-carousel" data-archive-carousel aria-label="Event photo carousel">
+                            <div id="archive-slide" class="archive-carousel__slides" aria-live="polite">
+                                <div class="archive-slide archive-slide--one" role="img" aria-label="First event photo placeholder">
+                                    <span><img src="Images/Asset 14@4x.png" alt=""></span>
+                                </div>
+                                <div class="archive-slide archive-slide--two" role="img" aria-label="Second event photo placeholder" hidden>
+                                    <span><img src="Images/Asset 16@4x.png" alt=""></span>
+                                </div>
+                                <div class="archive-slide archive-slide--three" role="img" aria-label="Third event photo placeholder" hidden>
+                                    <span><img src="Images/Asset 20@4x.png" alt=""></span>
+                                </div>
+                            </div>
+
+                            <button class="archive-carousel__arrow archive-carousel__arrow--previous" type="button" data-carousel-direction="-1" aria-label="Previous photo">
+                                &#8592;
+                            </button>
+                            <button class="archive-carousel__arrow archive-carousel__arrow--next" type="button" data-carousel-direction="1" aria-label="Next photo">
+                                &#8594;
+                            </button>
+                            <div class="archive-carousel__dots" aria-label="Choose a photo">
+                                <button class="archive-carousel__dot is-active" type="button" data-carousel-slide="0" aria-label="Show photo 1" aria-pressed="true"></button>
+                                <button class="archive-carousel__dot" type="button" data-carousel-slide="1" aria-label="Show photo 2" aria-pressed="false"></button>
+                                <button class="archive-carousel__dot" type="button" data-carousel-slide="2" aria-label="Show photo 3" aria-pressed="false"></button>
+                            </div>
+                        </div>
+
+                        <div class="archive-card__caption">
+                            <div class="archive-card__meta">
+                                <span>IEDC Summit</span>
+                                <span>28th September'26</span>
+                            </div>
+                            <h2>IEDC Int'l Summit</h2>
+                            <p>A Summit for all IEDC's across Kerala organised in Sahyadri College of Engineering.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="archive-list">
+                    <article class="archive-card">
+                        <div class="archive-carousel" data-archive-carousel aria-label="Event photo carousel">
+                            <div id="archive-slide" class="archive-carousel__slides" aria-live="polite">
+                                <div class="archive-slide archive-slide--one" role="img" aria-label="First event photo placeholder">
+                                    <span><img src="Images/Asset 14@4x.png" alt=""></span>
+                                </div>
+                                <div class="archive-slide archive-slide--two" role="img" aria-label="Second event photo placeholder" hidden>
+                                    <span><img src="Images/Asset 16@4x.png" alt=""></span>
+                                </div>
+                                <div class="archive-slide archive-slide--three" role="img" aria-label="Third event photo placeholder" hidden>
+                                    <span><img src="Images/Asset 20@4x.png" alt=""></span>
+                                </div>
+                            </div>
+
+                            <button class="archive-carousel__arrow archive-carousel__arrow--previous" type="button" data-carousel-direction="-1" aria-label="Previous photo">
+                                &#8592;
+                            </button>
+                            <button class="archive-carousel__arrow archive-carousel__arrow--next" type="button" data-carousel-direction="1" aria-label="Next photo">
+                                &#8594;
+                            </button>
+                            <div class="archive-carousel__dots" aria-label="Choose a photo">
+                                <button class="archive-carousel__dot is-active" type="button" data-carousel-slide="0" aria-label="Show photo 1" aria-pressed="true"></button>
+                                <button class="archive-carousel__dot" type="button" data-carousel-slide="1" aria-label="Show photo 2" aria-pressed="false"></button>
+                                <button class="archive-carousel__dot" type="button" data-carousel-slide="2" aria-label="Show photo 3" aria-pressed="false"></button>
+                            </div>
+                        </div>
+
+                        <div class="archive-card__caption">
+                            <div class="archive-card__meta">
+                                <span>IEDC Summit</span>
+                                <span>28th September'26</span>
+                            </div>
+                            <h2>IEDC Int'l Summit</h2>
+                            <p>A Summit for all IEDC's across Kerala organised in Sahyadri College of Engineering.</p>
+                        </div>
+                    </article>
                 </div>
             </section>
             <div id="footer"></div>
